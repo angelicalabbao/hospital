@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Registration System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #dcfce7;
+            text-align: center;
+            padding: 35px;
+        }
+
+        .container {
+            background: white;
+            width: 370px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #aaa;
+        }
+
+        h1 { color: #15803d; }
+
+        input, select, button {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        input, select { border: 1px solid #ccc; }
+
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover { background: #166534; }
+
+        #result {
+            background: #f0fdf4;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Patient Registration</h1>
+
+    <input id="name" placeholder="Patient Name">
+    <input type="number" id="age" placeholder="Patient Age">
+
+    <select id="department">
+        <option value="General Medicine">General Medicine</option>
+        <option value="Pediatrics">Pediatrics</option>
+        <option value="Dental">Dental</option>
+        <option value="Emergency">Emergency</option>
+        <option value="Surgery">Surgery</option>
+    </select>
+
+    <button onclick="register()">Register Patient</button>
+
+    <h3>Patient Details</h3>
+    <div id="result"></div>
+</div>
+
+<script>
+let patients = [];
+
+function register() {
+    let name = document.getElementById("name").value;
+    let ageInput = document.getElementById("age").value;
+    let age = Number(ageInput);
+    let department = document.getElementById("department").value;
+
+    if (name.trim() === "" || ageInput === "" ||
+        !Number.isInteger(age) || age < 0 || age > 120) {
+        alert("Please enter valid patient information!");
+        return;
+    }
+
+    patients.push({
+        name: name,
+        age: age,
+        department: department
+    });
+
+    displayPatients();
+
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+}
+
+function displayPatients() {
+    let output = "";
+
+    patients.forEach((patient, index) => {
+        output += "<p><b>Patient #" + (index + 1) +
+            "</b><br>Name: " + patient.name +
+            "<br>Age: " + patient.age +
+            "<br>Department: " + patient.department +
+            "</p><hr>";
+    });
+
+    document.getElementById("result").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
